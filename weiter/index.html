@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Einen Moment bitte</title>
+<style>body{font:20px/1.5 system-ui,sans-serif;margin:15vh auto;max-width:30rem;padding:0 1.2rem;color:#1c2530;background:#f6f7f9}a{display:inline-block;margin-top:1rem;padding:.8rem 1.6rem;border-radius:.6rem;background:#14532d;color:#fff;text-decoration:none;font-weight:600}</style>
+<h1>Einen Moment bitte</h1>
+<p id="t">Es geht gleich weiter.</p>
+<script>
+const p = new URLSearchParams(location.search), z = new URLSearchParams();
+for (const n of ['code', 'state', 'error']) { const w = p.get(n); if (w && w.length < 4000) z.set(n, w); }
+history.replaceState(null, '', location.pathname);
+const t = document.getElementById('t');
+if (z.has('state')) {
+  const a = document.createElement('a'); a.href = 'http://127.0.0.1:47821/zurueck?' + z; a.textContent = 'Weiter'; a.rel = 'noreferrer';
+  t.after(a); location.replace(a.href);
+} else t.textContent = 'Hier gibt es nichts zu tun. Du kannst die Seite schließen.';
+</script>
+</html>
